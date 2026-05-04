@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Picrew-style Minecraft skin maker — pick parts, preview in 3D, export a 64x64 PNG ready to upload." />
+  <title>Skin Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="crt-overlay"></div>
+
+  <div id="app-window">
+    <!-- Title Bar -->
+    <div id="title-bar">
+      <span id="wardrobe-name">SKIN MAKER</span>
+      <span id="season-tag">▌ MINECRAFT 64 × 64 ▐</span>
+      <div id="window-controls">
+        <button id="btn-history" class="header-icon" title="Saved Skins">▤</button>
+        <button id="btn-new" class="header-icon" title="Reset">↻</button>
+      </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div id="wardrobe-screen">
+
+      <div id="builder-view" class="step active">
+        <div class="builder-layout">
+          <!-- Left side: part carousels -->
+          <div class="builder-side" id="parts-column">
+            <!-- Carousels populated by JS -->
+          </div>
+
+          <!-- Center: 3D preview -->
+          <div id="preview-container">
+            <canvas id="preview-canvas"></canvas>
+            <div id="preview-controls">
+              <button id="btn-rotate-toggle" class="retro-btn secondary small" title="Pause / play rotation">⏸ ROTATE</button>
+            </div>
+            <div id="locked-badge">▌ LIVE PREVIEW ▐</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Skins View -->
+      <div id="history-view" class="hidden">
+        <div class="step-header">
+          <h1 class="step-title">SAVED SKINS</h1>
+          <button id="btn-close-history" class="retro-btn secondary small">✕ CLOSE</button>
+        </div>
+        <div id="history-grid"></div>
+        <div id="history-empty" class="hidden">No saved skins yet — make one and hit SAVE ✨</div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div id="action-bar">
+      <button id="btn-save" class="action-btn browse-btn">💾 SAVE</button>
+      <div id="action-center">
+        <span id="step-indicator">SKIN.PNG · 64×64</span>
+      </div>
+      <button id="btn-export" class="action-btn dress-me-btn">DOWNLOAD<br/>SKIN</button>
+    </div>
+
+    <!-- Status Bar -->
+    <div id="status-bar">
+      <span id="status-items">Parts: 0</span>
+      <span class="status-sep">│</span>
+      <span id="status-outfits">Saved: 0</span>
+      <span class="status-sep">│</span>
+      <span id="status-version">Skin Maker v0.1</span>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
